@@ -61,7 +61,7 @@ input{font:inherit;width:100%;box-sizing:border-box;padding:8px 16px;margin-bott
 <p id="sign">Từ người hay đi cùng đường</p>
 </div>
 </main>
-<div id="road" aria-hidden="true"><div class="xe" id="me" style="left:-25%"><i>🛵</i><small>259.18</small></div><div class="xe" id="her" style="left:110%"><i>🛵</i><small>608.19</small></div></div>
+<div id="road" aria-hidden="true"><div class="xe" id="me" style="left:-25%"><i>🛵</i><small>Mình</small></div><div class="xe" id="her" style="left:110%"><i>🛵</i><small>608.19</small></div></div>
 <script>
 const TEN_BAN_AY = "";
 const TEN_MINH = "";
@@ -116,7 +116,7 @@ function send(trangthai, sdt) {
   return fetch(SHEET_URL, { method: "POST", mode: "no-cors", body });
 }
 $("yes").onclick = () => { answer("Rất vui được làm quen với bạn! Cho mình xin số của bạn nhé."); $("more").hidden = false; move(28, 52); rain("❤️", 20); };
-$("later").onclick = () => { answer("Có hơi buồn 1 chút nhưng nếu một ngày bạn muốn thay đổi ý định có thể sửa lại nha ❤️. Mình chúc bạn một ngày làm việc vui vẻ!!"); send("no", "").catch(() => {}); };
+$("later").onclick = () => { answer("Mình chúc bạn một ngày làm việc vui vẻ!! Có hơi buồn 1 chút nhưng nếu một ngày bạn muốn thay đổi ý định có thể sửa lại nha ❤️ Mình vẫn đợi!!"); send("no", "").catch(() => {}); };
 $("send").onclick = () => {
   const sdt = $("phone").value.replace(/[\s.\-]/g, "");
   if (!/^(0|\+84)\d{9}$/.test(sdt)) { $("reply").textContent = "Số này hình như chưa đúng, bạn xem lại giúp mình nhé."; return; }
