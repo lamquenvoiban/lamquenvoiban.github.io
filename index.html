@@ -47,7 +47,7 @@ input{font:inherit;width:100%;box-sizing:border-box;padding:8px 16px;margin-bott
 <button id="next" class="main">Chạm để mở</button>
 <div id="card" hidden>
 <p id="hello">Hôm nay,</p>
-<p>Mình xin phép được làm quen với bạn được không?</p>
+<p>Bạn cho mình xin phép được làm quen với bạn được không?</p>
 <div id="choices">
 <div class="row"><button class="main" id="yes">Được chứ</button><button id="later">Để mình nghĩ đã</button></div>
 </div>
@@ -69,7 +69,6 @@ const SHEET_URL = "https://script.google.com/macros/s/AKfycbzMQ--00biQir58ehSQPP
 const $ = id => document.getElementById(id);
 if (TEN_BAN_AY) $("hello").textContent = "Chào bạn có biển số " + TEN_BAN_AY + " 608.19";
 if (TEN_MINH) $("sign").textContent = "Từ " + TEN_MINH + ", người hay đi cùng đường";
-// [lời, vị trí mình, vị trí bạn, chữ trên nút]
 const S = [
   ["Trên con đường mình vẫn đi làm mỗi ngày...", 8, 110, "Đi tiếp"],
   ["Từ Đại Lâm...", 12, 82, "Đi tiếp"],
@@ -117,7 +116,7 @@ function send(trangthai, sdt) {
   return fetch(SHEET_URL, { method: "POST", mode: "no-cors", body });
 }
 $("yes").onclick = () => { answer("Rất vui được làm quen với bạn! Cho mình xin số của bạn nhé."); $("more").hidden = false; move(28, 52); rain("❤️", 20); };
-$("later").onclick = () => { answer("Có buồn một chút nhưng cảm ơn bạn đã đọc tới đây. Mình chúc bạn một ngày làm việc vui vẻ!!"); send("no", "").catch(() => {}); };
+$("later").onclick = () => { answer("Có hơi buồn 1 chút nhưng nếu một ngày bạn muốn thay đổi ý định có thể sửa lại nha ❤️. Mình chúc bạn một ngày làm việc vui vẻ!!"); send("no", "").catch(() => {}); };
 $("send").onclick = () => {
   const sdt = $("phone").value.replace(/[\s.\-]/g, "");
   if (!/^(0|\+84)\d{9}$/.test(sdt)) { $("reply").textContent = "Số này hình như chưa đúng, bạn xem lại giúp mình nhé."; return; }
