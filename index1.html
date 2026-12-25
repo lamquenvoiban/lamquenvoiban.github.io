@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lời nhắn nhỏ</title>
+<meta name="hiimluongpt" content="LuongPT">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--a:#ffd9c7;--b:#f8bcd6;--c:#c4b5f0;--ink:#2d2358;--card:#fffafd;--pink:#b8245a;--road:#4a3f73;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--a:#111433;--b:#2c2158;--c:#6b356e;--ink:#fff1ec;--card:#241e4e;--pink:#ff8db4;--road:#0c0a20;color-scheme:dark}}
+:root[data-theme="dark"]{--a:#111433;--b:#2c2158;--c:#6b356e;--ink:#fff1ec;--card:#241e4e;--pink:#ff8db4;--road:#0c0a20;color-scheme:dark}
+html,body{height:100%;margin:0}
+html{background:var(--a)}
+body{height:auto;min-height:100%;display:flex;flex-direction:column;overflow-x:hidden;background:linear-gradient(var(--a),var(--b),var(--c));color:var(--ink);font:20px/1.6 "Patrick Hand",cursive;text-align:center}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;padding:24px 20px}
+#line{font:700 34px/1.6 "Dancing Script",cursive;max-width:14em;margin:0}
+#line span{display:inline-block;animation:zoom .8s both}
+@keyframes zoom{from{opacity:0;transform:translateX(60vw) skewX(-25deg);filter:blur(8px)}}
+#line.out{transition:.5s ease-in;transform:translateX(-100vw) skewX(20deg);opacity:0;filter:blur(8px)}
+button,.btn{font:inherit;cursor:pointer;border:2px solid var(--pink);border-radius:32px;padding:8px 22px;background:var(--card);color:var(--pink);text-decoration:none;display:inline-block}
+.main{background:var(--pink);color:var(--card)}
+#next{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+#card{background:var(--card);border-radius:20px;padding:12px 20px;max-width:22rem;box-shadow:0 12px 40px #0003;animation:unfold 1s both}
+@keyframes unfold{from{opacity:0;transform:perspective(600px) rotateX(-80deg) translateY(60px)}}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0}
+[hidden]{display:none!important}
+#road{height:112px;position:relative;background:var(--road)}
+#road::after{content:"";position:absolute;left:0;right:0;top:90px;height:4px;background:repeating-linear-gradient(90deg,#ffd27d 0 30px,transparent 30px 60px);animation:run .5s linear infinite}
+@keyframes run{to{transform:translateX(-60px)}}
+.xe{position:absolute;top:8px;font-size:46px;line-height:1.1;transition:left 2s ease-in-out;color:#fff}
+.xe i{display:inline-block;font-style:normal;transform:scaleX(-1);animation:bob .35s infinite alternate}
+.xe small{display:block;font-size:16px}
+@keyframes bob{to{translate:0 -3px}}
+.p{position:fixed;top:-40px;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(70px,115vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.p{display:none}}
+input{font:inherit;width:100%;box-sizing:border-box;padding:8px 16px;margin-bottom:12px;border:2px solid var(--pink);border-radius:32px;background:var(--card);color:var(--ink);text-align:center}
+.note{font-size:16px}
+#box{border:2px dashed var(--pink);border-radius:16px;padding:12px}
+</style>
+</head>
+<body>
+<main>
+<p id="line" aria-live="polite"></p>
+<button id="next" class="main">Chạm để mở</button>
+<div id="card" hidden>
+<p id="hello">Hôm nay,</p>
+<p>Mình xin phép được làm quen với bạn được không?</p>
+<div id="choices">
+<div class="row"><button class="main" id="yes">Được chứ</button><button id="later">Để mình nghĩ đã</button></div>
+</div>
+<p id="reply" role="status"></p>
+<div id="more" hidden>
+<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số điện thoại của bạn" aria-label="Số điện thoại của bạn">
+<button class="main" id="send">Gửi</button>
+<p class="note">Số này gửi cho mình để kết bạn Zalo với bạn.</p>
+</div>
+<p id="box" role="status" hidden>Bạn nhớ mở cho người lạ tìm qua số điện thoại nha 💌</p>
+<p id="sign">Từ người hay đi cùng đường</p>
+</div>
+</main>
+<div id="road" aria-hidden="true"><div class="xe" id="me" style="left:-25%"><i>🛵</i><small>259.18</small></div><div class="xe" id="her" style="left:110%"><i>🛵</i><small>608.19</small></div></div>
+<script>
+const TEN_BAN_AY = "";
+const TEN_MINH = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzMQ--00biQir58ehSQPPM7fHMIcW2huAd2uipTfys1GoIVaS8dw7MSLavQLtFizuWz/exec";
+const $ = id => document.getElementById(id);
+if (TEN_BAN_AY) $("hello").textContent = "Chào bạn có biển số " + TEN_BAN_AY + " 608.19";
+if (TEN_MINH) $("sign").textContent = "Từ " + TEN_MINH + ", người hay đi cùng đường";
+// [lời, vị trí mình, vị trí bạn, chữ trên nút]
+const S = [
+  ["Trên con đường mình vẫn đi làm mỗi ngày...", 8, 110, "Đi tiếp"],
+  ["Từ Đại Lâm...", 12, 82, "Đi tiếp"],
+  ["Đến KCN Quang Châu...", 22, 72, "Đi tiếp"],
+  ["Rồi mình hay gặp bạn trên con đường ấy...", 8, 70, "Đi tiếp"],
+  ["Bạn lướt qua, mình lại định nói một câu chào...", 12, 82, "Đi tiếp"],
+  ["Mà kỳ quá vì mình không biết nên làm quen như nào...", 22, 72, "Rồi sao nữa?"],
+  ["Sau thời gian dài suy nghĩ...", 34, 68, "Tiếp"],
+  ["Mình quyết định gửi lời chào tới bạn như nay...", 45, 55, "Mở thư"]
+];
+function say(text) {
+  $("line").textContent = "";
+  text.split(" ").forEach((w, i) => {
+    const s = document.createElement("span");
+    s.textContent = w; s.style.animationDelay = i * .15 + "s";
+    $("line").append(s, " ");
+  });
+}
+function move(me, her) { $("me").style.left = me + "%"; $("her").style.left = her + "%"; }
+function rain(ch, n) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    s.className = "p"; s.textContent = ch; s.setAttribute("aria-hidden", "true");
+    s.style.cssText = `left:${Math.random()*100}vw;font-size:${12+Math.random()*14}px;animation-duration:${6+Math.random()*6}s;animation-delay:${Math.random()*4}s`;
+    document.body.append(s);
+  }
+}
+let step = 0;
+$("next").onclick = () => {
+  $("next").disabled = true;
+  $("line").className = "out";
+  setTimeout(() => {
+    $("line").className = "";
+    if (step < S.length) {
+      const [t, me, her, label] = S[step++];
+      say(t); move(me, her);
+      $("next").textContent = label; $("next").disabled = false;
+    } else { $("line").hidden = $("next").hidden = true; $("card").hidden = false; }
+  }, 500);
+};
+function answer(t) { $("choices").hidden = true; $("reply").textContent = t; }
+function send(trangthai, sdt) {
+  if (!SHEET_URL) return Promise.reject();
+  const body = new URLSearchParams({ trangthai, sdt, thoigian: new Date().toLocaleString("vi-VN") });
+  return fetch(SHEET_URL, { method: "POST", mode: "no-cors", body });
+}
+$("yes").onclick = () => { answer("Rất vui được làm quen với bạn! Cho mình xin số của bạn nhé."); $("more").hidden = false; move(28, 52); rain("❤️", 20); };
+$("later").onclick = () => { answer("Có buồn một chút nhưng cảm ơn bạn đã đọc tới đây. Mình chúc bạn một cuộc đời an nhiên!!"); send("no", "").catch(() => {}); };
+$("send").onclick = () => {
+  const sdt = $("phone").value.replace(/[\s.\-]/g, "");
+  if (!/^(0|\+84)\d{9}$/.test(sdt)) { $("reply").textContent = "Số này hình như chưa đúng, bạn xem lại giúp mình nhé."; return; }
+  $("send").disabled = true;
+  $("send").textContent = "Đang gửi… 💌";
+  $("reply").textContent = "";
+  send("yes", sdt)
+    .then(() => { $("more").hidden = true; $("box").hidden = false; $("reply").textContent = "Cảm ơn bạn nhiều nhé!"; })
+    .catch(() => { $("send").disabled = false; $("reply").textContent = "Chưa gửi được, bạn thử lại giúp mình nhé."; });
+};
+say("Trong này còn có một câu chuyện nhỏ…");
+rain("🌸", 14);
+</script>
+</body>
+</html>
