@@ -77,8 +77,8 @@ const S = [
   ["Rồi mình hay gặp bạn trên con đường ấy...", 8, 70, "Đi tiếp"],
   ["Bạn lướt qua, mình lại định nói một câu chào...", 12, 82, "Đi tiếp"],
   ["Mà kỳ quá vì mình không biết nên làm quen như nào...", 22, 72, "Rồi sao nữa?"],
-  ["Sau thời gian dài suy nghĩ...", 34, 68, "Tiếp"],
-  ["Mình quyết định gửi lời chào tới bạn như nay...", 45, 55, "Mở thư"]
+  ["Sau thời gian suy nghĩ...", 34, 68, "Tiếp"],
+  ["Mình quyết định gửi lời chào tới bạn bằng cách này...", 45, 55, "Mở thư"]
 ];
 function say(text) {
   $("line").textContent = "";
@@ -117,7 +117,7 @@ function send(trangthai, sdt) {
   return fetch(SHEET_URL, { method: "POST", mode: "no-cors", body });
 }
 $("yes").onclick = () => { answer("Rất vui được làm quen với bạn! Cho mình xin số của bạn nhé."); $("more").hidden = false; move(28, 52); rain("❤️", 20); };
-$("later").onclick = () => { answer("Có buồn một chút nhưng cảm ơn bạn đã đọc tới đây. Mình chúc bạn một cuộc đời an nhiên!!"); send("no", "").catch(() => {}); };
+$("later").onclick = () => { answer("Có buồn một chút nhưng cảm ơn bạn đã đọc tới đây. Mình chúc bạn một ngày làm việc vui vẻ!!"); send("no", "").catch(() => {}); };
 $("send").onclick = () => {
   const sdt = $("phone").value.replace(/[\s.\-]/g, "");
   if (!/^(0|\+84)\d{9}$/.test(sdt)) { $("reply").textContent = "Số này hình như chưa đúng, bạn xem lại giúp mình nhé."; return; }
