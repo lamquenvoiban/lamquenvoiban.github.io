@@ -36,7 +36,8 @@ button,.btn{font:inherit;cursor:pointer;border:2px solid var(--pink);border-radi
 .p{position:fixed;top:-40px;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(70px,115vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.p{display:none}}
-input{font:inherit;width:100%;box-sizing:border-box;padding:8px 16px;margin-bottom:12px;border:2px solid var(--pink);border-radius:32px;background:var(--card);color:var(--ink);text-align:center}
+input,textarea{font:inherit;width:100%;box-sizing:border-box;padding:8px 16px;margin-bottom:12px;border:2px solid var(--pink);border-radius:24px;background:var(--card);color:var(--ink);text-align:center}
+textarea{min-height:84px;resize:vertical;border-radius:18px}
 .note{font-size:16px}
 #box{border:2px dashed var(--pink);border-radius:16px;padding:12px}
 </style>
@@ -57,6 +58,11 @@ input{font:inherit;width:100%;box-sizing:border-box;padding:8px 16px;margin-bott
 <button class="main" id="send">Gửi</button>
 <p class="note">Số này gửi cho mình để kết bạn Zalo với bạn.</p>
 </div>
+<div id="reasonBox" hidden>
+<textarea id="reason" maxlength="300" placeholder="Nếu tiện, bạn chia sẻ lý do nhỏ cho mình biết nhé (không bắt buộc)..." aria-label="Lý do chưa muốn làm quen"></textarea>
+<button class="main" id="sendReason">Gửi lý do</button>
+<p class="note">Không cần viết dài đâu, chỉ để mình hiểu hơn thôi.</p>
+</div>
 <p id="box" role="status" hidden>Bạn nhớ mở cho người lạ tìm qua số điện thoại nha 💌</p>
 <p id="sign">Từ người hay đi cùng đường</p>
 </div>
@@ -65,7 +71,7 @@ input{font:inherit;width:100%;box-sizing:border-box;padding:8px 16px;margin-bott
 <script>
 const TEN_BAN_AY = "";
 const TEN_MINH = "";
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbzMQ--00biQir58ehSQPPM7fHMIcW2huAd2uipTfys1GoIVaS8dw7MSLavQLtFizuWz/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxR2WQyjS13csONowPSA4G4F1OKI87UrbR5lSSYKJ5c7XlZPtSTffWiZWQIWOHeZW5w/exec";
 const $ = id => document.getElementById(id);
 if (TEN_BAN_AY) $("hello").textContent = "Chào bạn có biển số " + TEN_BAN_AY + " 608.19";
 if (TEN_MINH) $("sign").textContent = "Từ " + TEN_MINH + ", người hay đi cùng đường";
@@ -110,13 +116,36 @@ $("next").onclick = () => {
   }, 500);
 };
 function answer(t) { $("choices").hidden = true; $("reply").textContent = t; }
-function send(trangthai, sdt) {
+function send(trangthai, sdt, lydo = "") {
   if (!SHEET_URL) return Promise.reject();
-  const body = new URLSearchParams({ trangthai, sdt, thoigian: new Date().toLocaleString("vi-VN") });
+  const body = new URLSearchParams({ trangthai, sdt, lydo, thoigian: new Date().toLocaleString("vi-VN") });
   return fetch(SHEET_URL, { method: "POST", mode: "no-cors", body });
 }
 $("yes").onclick = () => { answer("Rất vui được làm quen với bạn! Cho mình xin số của bạn nhé."); $("more").hidden = false; move(28, 52); rain("❤️", 20); };
-$("later").onclick = () => { answer("Mình chúc bạn một ngày làm việc vui vẻ!! Có hơi buồn 1 chút nhưng nếu một ngày bạn muốn thay đổi ý định có thể sửa lại nha ❤️ Mình vẫn đợi!!"); send("no", "").catch(() => {}); };
+$("later").onclick = () => {
+  answer("Mình chúc bạn một ngày làm việc vui vẻ!! Có hơi buồn 1 chút nhưng nếu một ngày bạn muốn thay đổi ý định có thể sửa lại nha ❤️ Mình vẫn đợi!!");
+  $("reasonBox").hidden = false;
+  send("no", "", "").catch(() => {});
+};
+$("sendReason").onclick = () => {
+  const lydo = $("reason").value.trim();
+  if (!lydo) {
+    $("reply").textContent = "Bạn chưa nhập lý do nè, hoặc có thể bỏ qua cũng được.";
+    return;
+  }
+  $("sendReason").disabled = true;
+  $("sendReason").textContent = "Đang gửi… 💌";
+  send("no_reason", "", lydo)
+    .then(() => {
+      $("reasonBox").hidden = true;
+      $("reply").textContent = "Cảm ơn bạn đã thẳng thắn chia sẻ nhé. Chúc bạn luôn vui! ❤️";
+    })
+    .catch(() => {
+      $("sendReason").disabled = false;
+      $("sendReason").textContent = "Gửi lý do";
+      $("reply").textContent = "Chưa gửi được, bạn thử lại giúp mình nhé.";
+    });
+};
 $("send").onclick = () => {
   const sdt = $("phone").value.replace(/[\s.\-]/g, "");
   if (!/^(0|\+84)\d{9}$/.test(sdt)) { $("reply").textContent = "Số này hình như chưa đúng, bạn xem lại giúp mình nhé."; return; }
@@ -127,7 +156,7 @@ $("send").onclick = () => {
     .then(() => { $("more").hidden = true; $("box").hidden = false; $("reply").textContent = "Cảm ơn bạn nhiều nhé!"; })
     .catch(() => { $("send").disabled = false; $("reply").textContent = "Chưa gửi được, bạn thử lại giúp mình nhé."; });
 };
-say("Trong này còn có một câu chuyện nhỏ…");
+say("Trong này còn có một câu chuyện nhỏ gửi tới bạn có biển số xe 608.19…");
 rain("🌸", 10);
 </script>
 </body>
