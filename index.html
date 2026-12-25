@@ -48,7 +48,7 @@ textarea{min-height:84px;resize:vertical;border-radius:18px}
 <button id="next" class="main">Chạm để mở</button>
 <div id="card" hidden>
 <p id="hello">Hôm nay,</p>
-<p>Bạn cho mình xin phép được làm quen với bạn được không?</p>
+<p>Bạn cho mình xin phép được tìm hiểu và có cơ hội đồng hành cùng bạn tại sau này được không?</p>
 <div id="choices">
 <div class="row"><button class="main" id="yes">Được chứ</button><button id="later">Để mình nghĩ đã</button></div>
 </div>
@@ -80,10 +80,10 @@ const S = [
   ["Từ Đại Lâm...", 12, 82, "Đi tiếp"],
   ["Đến KCN Quang Châu...", 22, 72, "Đi tiếp"],
   ["Rồi mình hay gặp bạn trên con đường ấy...", 8, 70, "Đi tiếp"],
-  ["Bạn lướt qua, mình lại định nói một câu chào...", 12, 82, "Đi tiếp"],
-  ["Mà kỳ quá vì mình không biết nên làm quen như nào...", 22, 72, "Rồi sao nữa?"],
+  ["Bạn lướt qua, nhiều khi mình rất muốn nói một câu chào...", 12, 82, "Đi tiếp"],
+  ["Mà kỳ quá vì chào xong mình không biết nên làm quen như nào...", 22, 72, "Rồi sao nữa?"],
   ["Sau thời gian suy nghĩ...", 34, 68, "Tiếp"],
-  ["Mình quyết định gửi lời chào tới bạn bằng cách này...", 45, 55, "Mở thư"]
+  ["Mình quyết định gửi lời tới bạn bằng cách này...", 45, 55, "Mở thư"]
 ];
 function say(text) {
   $("line").textContent = "";
@@ -156,7 +156,7 @@ $("send").onclick = () => {
     .then(() => { $("more").hidden = true; $("box").hidden = false; $("reply").textContent = "Cảm ơn bạn nhiều nhé!"; })
     .catch(() => { $("send").disabled = false; $("reply").textContent = "Chưa gửi được, bạn thử lại giúp mình nhé."; });
 };
-say("Trong này còn có một câu chuyện nhỏ gửi tới bạn có biển số xe 608.19…");
+say("Trong này còn có một câu chuyện nhỏ gửi tới bạn…");
 rain("🌸", 10);
 </script>
 </body>
